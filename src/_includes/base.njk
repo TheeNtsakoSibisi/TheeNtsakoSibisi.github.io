@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " | " + site.name) if title else (site.name + " | " + site.role) %}
+{%- set summary = description or site.description %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ summary }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ summary }}">
+<meta property="og:type" content="{{ 'article' if kind else 'website' }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- set image = ("/covers/" + page.fileSlug + ".png") if kind else "/assets/og.jpg" %}
+<meta property="og:image" content="{{ site.url }}{{ image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% if draft %}<meta name="robots" content="noindex">{% endif %}
+{% if kind == "paper" %}
+<meta name="citation_title" content="{{ title }}">
+<meta name="citation_author" content="Sibisi, Ntsako">
+<meta name="citation_author_orcid" content="{{ site.orcid }}">
+<meta name="citation_publication_date" content="{{ date | scholarDate }}">
+{% if doi %}<meta name="citation_doi" content="{{ doi }}">{% endif %}
+{% if pdf %}<meta name="citation_pdf_url" content="{{ site.url }}{{ pdf }}">{% endif %}
+{% endif %}
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Articles by {{ site.name }}" href="/feed.xml">
+<script type="application/ld+json">
+{% if kind -%}
+{"@context":"https://schema.org","@type":"{{ 'ScholarlyArticle' if kind == 'paper' else 'Article' }}","headline":{{ title | json | safe }},"description":{{ summary | json | safe }},"datePublished":"{{ date | isoDate }}","url":{{ (site.url + page.url) | json | safe }},"author":{"@type":"Person","name":{{ site.name | json | safe }},"@id":{{ site.orcid | json | safe }}}}
+{%- else -%}
+{"@context":"https://schema.org","@type":"Person","@id":{{ site.orcid | json | safe }},"name":{{ site.name | json | safe }},"jobTitle":{{ site.role | json | safe }},"url":{{ (site.url + "/") | json | safe }},"knowsAbout":{{ site.topics | json | safe }},"sameAs":[{{ site.orcid | json | safe }},{{ site.linkedin | json | safe }}]}
+{%- endif %}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="/">{{ site.name }}</a>
+  <nav aria-label="Main">
+    {% for item in [["/about/","About"],["/articles/","Articles"],["/publications/","Publications"],["/cv/","CV"],["/contact/","Contact"]] %}
+    <a href="{{ item[0] }}"{% if page.url and item[0] in page.url %} aria-current="{{ 'page' if page.url == item[0] else 'true' }}"{% endif %}>{{ item[1] }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer>
+  <p>{{ site.name }}, {{ site.place }}</p>
+  <p><a href="{{ site.orcid }}" rel="me">ORCID</a> <a href="{{ site.linkedin }}" rel="me">LinkedIn</a> <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

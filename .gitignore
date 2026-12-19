@@ -1,0 +1,7 @@
+node_modules/
+_site/
+_test/
+.DS_Store
+.claude/
+*.docx
+CONTENT-PLAN.md

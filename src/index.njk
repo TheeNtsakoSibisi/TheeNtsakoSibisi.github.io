@@ -1,0 +1,69 @@
+---
+layout: base.njk
+---
+<section class="hero">
+<div class="hero-text">
+<h1>I build secure Java systems and explain how technology changes the way we work and learn.</h1>
+<p>I'm Ntsako Sibisi, a full stack engineer and technical writer based in {{ site.place }}.</p>
+<p class="actions"><a class="button" href="/articles/">Read my articles</a> <a href="/cv/">See my CV</a></p>
+</div>
+<img src="/assets/ntsako-sibisi.jpg" width="1100" height="1100" alt="Ntsako Sibisi, smiling with arms folded" fetchpriority="high">
+</section>
+
+{% set entries = collections.articles | newest | limit(3) %}
+{% if entries.length %}
+{% set lead = entries[0] %}
+<section class="band">
+<h2>Latest article</h2>
+<div class="lead">
+<img src="/covers/{{ lead.fileSlug }}.svg" width="1200" height="630" alt="">
+<div>
+{% if lead.data.draft %}<p class="draft">Draft</p>{% endif %}
+<h3><a href="{{ lead.url }}">{{ lead.data.title }}</a></h3>
+<p>{{ lead.data.description }}</p>
+<time datetime="{{ lead.date | isoDate }}">{{ lead.date | longDate }}</time>
+</div>
+</div>
+{% if entries.length > 1 %}
+{% set entries = entries.slice(1) %}{% include "list.njk" %}
+<p><a href="/articles/">All articles</a></p>
+{% endif %}
+</section>
+{% endif %}
+
+<div class="tint">
+<section class="band">
+<h2>What I do</h2>
+<div class="skills">
+<div><h3>Enterprise software</h3><p>Web systems with Java, Spring and Jakarta EE on the back end and Angular on the front end, with a focus on identity and biometric verification.</p></div>
+<div><h3>AI and automation</h3><p>Through my company, <a href="{{ site.ntsumo }}">Ntsumo</a>, I design AI-driven automation for small and medium businesses.</p></div>
+<div><h3>Technical writing</h3><p>Documentation that makes complex systems clear to the people who use and maintain them.</p></div>
+<div><h3>Research</h3><p>How AI, digital transformation and Fourth Industrial Revolution technologies are changing teaching and learning.</p></div>
+</div>
+</section>
+</div>
+
+<section class="band">
+<h2>Selected work</h2>
+<ul class="work">
+{% for w in work %}
+<li>
+<h3>{% if w.url %}<a href="{{ w.url }}">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</h3>
+<p>{{ w.text }}</p>
+<p class="meta">{{ w.where }}<br>{{ w.when }}</p>
+</li>
+{% endfor %}
+</ul>
+</section>
+
+<div class="dark">
+<section class="band">
+<h2>Where to go next</h2>
+<ul class="routes">
+<li><a href="/cv/">Hiring an engineer or writer?</a><p>See my skills and background.</p></li>
+<li><a href="/publications/">Working on related research?</a><p>Find my papers and ORCID record.</p></li>
+<li><a href="{{ site.ntsumo }}">Need something built?</a><p>Ntsumo takes on client projects.</p></li>
+<li><a href="/articles/">Curious about technology?</a><p>Start with the articles.</p></li>
+</ul>
+</section>
+</div>

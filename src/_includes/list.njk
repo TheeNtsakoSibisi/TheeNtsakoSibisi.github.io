@@ -1,0 +1,10 @@
+<ul class="entries">
+{% for item in entries %}
+<li>
+<img src="/covers/{{ item.fileSlug }}.svg" width="1200" height="630" alt="" loading="lazy">
+<div><a href="{{ item.url }}">{{ item.data.title }}</a>{% if item.data.draft %} <span class="draft">Draft</span>{% endif %}
+<p>{{ item.data.description }}</p>
+<time datetime="{{ item.date | isoDate }}">{{ item.date | longDate }}</time></div>
+</li>
+{% endfor %}
+</ul>

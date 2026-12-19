@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<article>
+<header class="article-head">
+{% if draft %}<p class="draft">Draft. Only visible in this preview, not on the published site.</p>{% endif %}
+<h1>{{ title }}</h1>
+</header>
+<div class="split">
+<div class="side">
+<p>{{ site.name }}<br><time datetime="{{ date | isoDate }}">{{ date | longDate }}</time></p>
+{% if doi %}<p><a href="https://doi.org/{{ doi }}">doi.org/{{ doi }}</a></p>{% endif %}
+{% if pdf %}<p><a href="{{ pdf }}">Download the PDF</a></p>{% endif %}
+</div>
+<div class="prose">
+{{ content | safe }}
+</div>
+</div>
+</article>

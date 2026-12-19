@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+<article>
+<header class="article-head">
+{% if draft %}<p class="draft">Draft. Only visible in this preview, not on the published site.</p>{% endif %}
+<h1>{{ title }}</h1>
+<p class="lede">{{ description }}</p>
+<img class="cover" src="/covers/{{ page.fileSlug }}.svg" width="1200" height="630" alt="">
+</header>
+<div class="split">
+<div class="side author">
+<img src="/assets/ntsako-sibisi.jpg" width="72" height="72" alt="">
+<p><a href="/about/">{{ site.name }}</a><br>
+<time datetime="{{ date | isoDate }}">{{ date | longDate }}</time><br>
+{{ content | minutes }} min read</p>
+</div>
+<div class="prose">
+{{ content | safe }}
+<p class="byline">Comments and corrections are welcome on <a href="{{ site.linkedin }}">LinkedIn</a>. My research record is on <a href="{{ site.orcid }}">ORCID</a>.</p>
+</div>
+</div>
+</article>

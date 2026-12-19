@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+<div class="split">
+<header class="side">
+<h1>{{ title }}</h1>
+{% if portrait %}<img class="portrait" src="/assets/ntsako-sibisi.jpg" width="1100" height="1100" alt="Ntsako Sibisi, smiling with arms folded">{% endif %}
+</header>
+<div class="prose">
+{{ content | safe }}
+</div>
+</div>

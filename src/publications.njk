@@ -1,0 +1,9 @@
+---
+layout: page.njk
+title: Publications
+permalink: /publications/
+description: Research papers and technical reports by Ntsako Sibisi.
+---
+{% set entries = collections.publications | newest %}
+{% if entries.length %}{% include "list.njk" %}{% else %}<p>Nothing published yet. Papers and technical reports will be listed here, each with an abstract and a permanent link for citing.</p>{% endif %}
+<p>My public research record is on <a href="{{ site.orcid }}">ORCID (0009-0000-3436-8610)</a>.</p>

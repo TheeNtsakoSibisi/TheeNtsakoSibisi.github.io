@@ -1,0 +1,9 @@
+---
+layout: page.njk
+title: Articles
+permalink: /articles/
+description: Articles by Ntsako Sibisi on AI, automation, software engineering, technical writing and online learning.
+---
+<p>Plain-language writing on AI, automation, software engineering and online learning. Follow along by <a href="/feed.xml">RSS</a>.</p>
+{% set entries = collections.articles | newest %}
+{% if entries.length %}{% include "list.njk" %}{% else %}<p>The first article is on its way.</p>{% endif %}
