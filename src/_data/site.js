@@ -8,7 +8,7 @@ export default {
     "Ntsako Sibisi is a full stack Java engineer and technical writer in Limpopo, South Africa, writing about AI, automation, digital transformation and online learning.",
   orcid: "https://orcid.org/0009-0000-3436-8610",
   linkedin: "https://za.linkedin.com/in/ntsako-sibisi-b88555b2",
-  ntsumo: "https://ntsumogroup.github.io/",
+  ntsumo: "https://ntsumo.co.za/",
   topics: [
     "Fourth Industrial Revolution", "Online learning", "Digital transformation",
     "Artificial intelligence", "Business process automation",
