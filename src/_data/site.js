@@ -3,9 +3,9 @@ export default {
   url: (process.env.SITE_URL || "http://localhost:8095").replace(/\/$/, ""),
   name: "Ntsako Sibisi",
   role: "Full Stack Java Engineer and Technical Writer",
-  place: "Limpopo, South Africa",
+  place: "Johannesburg, South Africa",
   description:
-    "Ntsako Sibisi is a full stack Java engineer and technical writer in Limpopo, South Africa, writing about AI, automation, digital transformation and online learning.",
+    "Ntsako Sibisi is a full stack Java engineer and technical writer in Johannesburg, South Africa, writing about AI, automation, digital transformation and online learning.",
   orcid: "https://orcid.org/0009-0000-3436-8610",
   linkedin: "https://za.linkedin.com/in/ntsako-sibisi-b88555b2",
   ntsumo: "https://ntsumo.co.za/",

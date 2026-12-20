@@ -4,7 +4,7 @@ title: About
 portrait: true
 permalink: /about/
 ---
-I'm a full stack Java engineer and technical writer based in Limpopo, South Africa.
+I'm a full stack Java engineer and technical writer based in Johannesburg, South Africa.
 
 I build enterprise-grade web systems with Java, Spring and Jakarta EE on the back end and Angular on the front end. My focus is secure, large-scale identity and biometric verification. Before that I worked on software for BMW ITHub and Investec Bank, and on websites at two digital agencies. My [CV](/cv/) has the details.
 

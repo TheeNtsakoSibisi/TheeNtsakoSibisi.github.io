@@ -4,7 +4,7 @@ title: CV
 permalink: /cv/
 description: Experience, skills and education of Ntsako Sibisi, full stack Java engineer and technical writer.
 ---
-Full stack Java engineer and technical writer based in Limpopo, South Africa. I have worked in software and web development since 2019, across the public sector, automotive, financial services and digital agencies.
+Full stack Java engineer and technical writer based in Johannesburg, South Africa. I have worked in software and web development since 2019, across the public sector, automotive, financial services and digital agencies.
 
 ## Experience
 
