@@ -35,7 +35,7 @@
 {% if kind -%}
 {"@context":"https://schema.org","@type":"{{ 'ScholarlyArticle' if kind == 'paper' else 'Article' }}","headline":{{ title | json | safe }},"description":{{ summary | json | safe }},"datePublished":"{{ date | isoDate }}","url":{{ (site.url + page.url) | json | safe }},"author":{"@type":"Person","name":{{ site.name | json | safe }},"@id":{{ site.orcid | json | safe }}}}
 {%- else -%}
-{"@context":"https://schema.org","@type":"Person","@id":{{ site.orcid | json | safe }},"name":{{ site.name | json | safe }},"jobTitle":{{ site.role | json | safe }},"url":{{ (site.url + "/") | json | safe }},"knowsAbout":{{ site.topics | json | safe }},"sameAs":[{{ site.orcid | json | safe }},{{ site.linkedin | json | safe }}]}
+{"@context":"https://schema.org","@type":"Person","@id":{{ site.orcid | json | safe }},"name":{{ site.name | json | safe }},"jobTitle":{{ site.role | json | safe }},"url":{{ (site.url + "/") | json | safe }},"knowsAbout":{{ site.topics | json | safe }},"sameAs":[{{ site.orcid | json | safe }},{{ site.linkedin | json | safe }},{{ site.substack | json | safe }}]}
 {%- endif %}
 </script>
 </head>
@@ -54,7 +54,7 @@
 </main>
 <footer>
   <p>{{ site.name }}, {{ site.place }}</p>
-  <p><a href="{{ site.orcid }}" rel="me">ORCID</a> <a href="{{ site.linkedin }}" rel="me">LinkedIn</a> <a href="/feed.xml">RSS</a></p>
+  <p><a href="{{ site.orcid }}" rel="me">ORCID</a> <a href="{{ site.linkedin }}" rel="me">LinkedIn</a> <a href="{{ site.substack }}" rel="me">Newsletter</a> <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>
 </html>

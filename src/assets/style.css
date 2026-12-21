@@ -79,6 +79,7 @@ time,.meta,.dates{color:var(--soft);font-variant-numeric:tabular-nums}
 .draft{background:var(--mark);color:var(--mark-ink);padding:.15rem .6rem;border-radius:4px;font-size:1rem!important;width:fit-content}
 .article-head .draft{margin:0 0 1.25rem}
 .byline{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.byline-more{margin-top:.5rem}
 table{border-collapse:collapse;display:block;overflow-x:auto;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.5rem 1.25rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}
 pre{background:var(--code);padding:1rem;overflow-x:auto;border-radius:6px;font-size:.95rem}
